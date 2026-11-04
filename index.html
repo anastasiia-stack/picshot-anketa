@@ -52,6 +52,25 @@
   .dirs ul{list-style:none;padding:0;counter-reset:d;max-width:480px}
   .dirs li{counter-increment:d;display:flex;gap:20px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-weight:300;font-size:24px}
   .dirs li::before{content:"0" counter(d);font-family:var(--sans);font-size:13px;color:var(--accent)}
+  .dirs-hint{color:var(--muted);font-size:14px;margin-bottom:8px}
+  .dir-list{max-width:720px}
+  .dir{border-bottom:1px solid var(--line)}
+  .dir summary{list-style:none;cursor:pointer;display:flex;gap:20px;align-items:baseline;padding:16px 0}
+  .dir summary::-webkit-details-marker{display:none}
+  .dir summary i{font-style:normal;font-size:13px;color:var(--accent)}
+  .dir summary span{font-family:var(--serif);font-weight:300;font-size:24px;flex:1}
+  .dir summary em{font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .dir summary em::before{content:"Детальніше +"}
+  .dir[open] summary em::before{content:"Згорнути −"}
+  .dir summary:hover em{color:var(--text)}
+  .dir summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+  .dir-body{padding:0 0 24px 33px;color:var(--muted);font-size:15px}
+  .dir-body > p{color:var(--text)}
+  .dir-body h4{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:400;margin:18px 0 8px}
+  .dirs .dir-body ul{list-style:none;padding:0;max-width:none}
+  .dirs .dir-body li{display:block;position:relative;padding:0 0 0 16px;margin:4px 0;border:0;font-family:var(--sans);font-size:15px;font-weight:400;counter-increment:none}
+  .dirs .dir-body li::before{content:"·";position:absolute;left:2px;font-size:15px;color:var(--accent)}
+  @media(max-width:640px){.dir summary span{font-size:20px}.dir-body{padding-left:0}}
   .form-card{margin-top:24px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:48px}
   @media(max-width:640px){.form-card{padding:24px 18px;border-radius:14px}}
   fieldset{border:0;padding:0;margin:0 0 36px}
@@ -111,12 +130,49 @@
     </div>
     <div class="dirs">
       <h3>Напрямки в компанії</h3>
-      <ul>
-        <li>2D-художник</li>
-        <li>Лід-художник</li>
-        <li>Spine-аніматор</li>
-        <li>Проєктний менеджер</li>
-      </ul>
+      <p class="dirs-hint">Натисніть на напрям, щоб прочитати детальніше.</p>
+      <div class="dir-list">
+        <details class="dir">
+          <summary><i>01</i><span>2D-художник</span><em></em></summary>
+          <div class="dir-body">
+            <p>Створює персонажів, символи, фони та інтерфейси для iGaming — від скетчу до фінального рендеру.</p>
+            <h4>Чим займається</h4>
+            <ul><li>символи, персонажі, фони, UI та попапи за арт-дирекшеном</li><li>підготовка арту до анімації — нарізка по шарах</li><li>правки за фідбеком ліда та клієнта</li></ul>
+            <h4>Кого шукаємо</h4>
+            <ul><li>впевнений Photoshop і сильна база: анатомія, світло, колір, композиція</li><li>портфоліо з ігровим артом</li><li>Junior — досвід в iGaming не обов'язковий, у нас є онбординг; Middle — досвід в iGaming від 2 років</li></ul>
+          </div>
+        </details>
+        <details class="dir">
+          <summary><i>02</i><span>Лід-художник</span><em></em></summary>
+          <div class="dir-body">
+            <p>Веде арт-напрям: розподіляє задачі, тримає стиль і якість, навчає команду.</p>
+            <h4>Чим займається</h4>
+            <ul><li>розподіл задач між художниками</li><li>рев'ю, фідбек, контроль стилю і якості</li><li>навчання команди нарізки арту під анімацію</li><li>комунікація з клієнтом, PM і арт-директором</li></ul>
+            <h4>Кого шукаємо</h4>
+            <ul><li>досвід в iGaming від 2 років і досвід роботи лідом від 1 року</li><li>вміння працювати з командою і давати їй фідбек</li><li>вміння нарізати арт під анімацію й навчити цього інших</li><li>досвід у 3D (блокаути, базові меші)</li><li>англійська від B1</li></ul>
+          </div>
+        </details>
+        <details class="dir">
+          <summary><i>03</i><span>Spine-аніматор</span><em></em></summary>
+          <div class="dir-body">
+            <p>Анімує всі елементи iGaming-проєктів — від символів і персонажів до попапів.</p>
+            <h4>Чим займається</h4>
+            <ul><li>анімація символів, персонажів і попапів у Spine</li><li>підготовка й оптимізація файлів</li><li>експорт під ігрові рушії</li></ul>
+            <h4>Кого шукаємо</h4>
+            <ul><li>досвід в iGaming від 1 року — обов'язково</li><li>досвід анімації у Spine, портфоліо з ігровою анімацією</li><li>відчуття таймінгу й знання принципів анімації</li><li>вміння оптимізувати (кістки, draw calls)</li><li>знання After Effects</li></ul>
+          </div>
+        </details>
+        <details class="dir">
+          <summary><i>04</i><span>Проєктний менеджер</span><em></em></summary>
+          <div class="dir-body">
+            <p>Веде арт-проєкти клієнтів від старту до релізу і тримає команду в ритмі.</p>
+            <h4>Чим займається</h4>
+            <ul><li>планування й естимейти разом із лідами</li><li>ведення задач і ворклогів у Jira</li><li>комунікація з клієнтами англійською</li><li>контроль дедлайнів і щотижневі звіти</li></ul>
+            <h4>Кого шукаємо</h4>
+            <ul><li>досвід в адмініструванні чи організації процесів — не обов'язково на посаді PM</li><li>англійська від B2 — обов'язково</li><li>структурність і проактивність</li><li>досвід в iGaming і знання Jira не обов'язкові — всього навчимо</li></ul>
+          </div>
+        </details>
+      </div>
     </div>
   </section>
 
