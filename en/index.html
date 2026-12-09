@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Application · PicShot Studio</title>
+<meta name="description" content="PicShot Studio candidate application."><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Questrial&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f0e0c; --surface:#171512; --surface-2:#1e1b17;
+    --line:rgba(243,239,231,.12); --line-strong:rgba(243,239,231,.24);
+    --text:#f3efe7; --muted:#a49d90; --accent:#f0782f; --accent-ink:#1a0c03;
+    --error:#e07a5f;
+    --sans:"Century Gothic","Questrial",system-ui,sans-serif;
+    --serif:"Fraunces",Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  @media(max-width:640px){.wrap{padding:0 16px}}
+
+  header{display:flex;justify-content:space-between;align-items:center;padding:28px 0}
+  .logo{font-family:var(--serif);font-size:20px;letter-spacing:.02em;text-decoration:none}
+  .logo img{display:block;height:60px;width:auto}
+  @media(max-width:640px){.logo img{height:48px}}
+
+  .hero{padding:56px 0 64px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:28px}
+  h1{font-family:var(--serif);font-weight:300;font-size:clamp(36px,6vw,68px);line-height:1.02;letter-spacing:-.02em;max-width:14ch}
+  h1 em{font-style:italic;color:var(--accent)}
+  .lead{max-width:56ch;color:var(--muted);font-size:18px;margin-top:32px}
+
+  section{padding:56px 0 80px;border-bottom:1px solid var(--line)}
+  @media(max-width:640px){section{padding:64px 0}}
+  h2{font-family:var(--serif);font-weight:300;font-size:clamp(30px,4.5vw,48px);line-height:1.1;letter-spacing:-.01em;margin-bottom:16px}
+  .sub{color:var(--muted);max-width:60ch}
+
+  .about{padding:64px 0}
+  .perks{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:40px}
+  .perk{background:var(--bg);padding:28px 24px}
+  .perk b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(26px,3.4vw,36px);line-height:1.1;color:var(--text)}
+  .perk span{display:block;margin-top:8px;color:var(--muted);font-size:14px}
+  @media(max-width:800px){.perks{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.perks{grid-template-columns:1fr}.perk{padding:20px}}
+  .dirs{margin-top:48px}
+  .dirs h3{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:400;margin-bottom:12px}
+  .dirs ul{list-style:none;padding:0;counter-reset:d;max-width:480px}
+  .dirs li{counter-increment:d;display:flex;gap:20px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-weight:300;font-size:24px}
+  .dirs li::before{content:"0" counter(d);font-family:var(--sans);font-size:13px;color:var(--accent)}
+  .dirs-hint{color:var(--muted);font-size:14px;margin-bottom:8px}
+  .dir-list{max-width:720px}
+  .dir{border-bottom:1px solid var(--line)}
+  .dir summary{list-style:none;cursor:pointer;display:flex;gap:20px;align-items:baseline;padding:16px 0}
+  .dir summary::-webkit-details-marker{display:none}
+  .dir summary i{font-style:normal;font-size:13px;color:var(--accent)}
+  .dir summary span{font-family:var(--serif);font-weight:300;font-size:24px;flex:1}
+  .dir summary em{font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .dir summary em::before{content:"Details +"}
+  .dir[open] summary em::before{content:"Hide −"}
+  .dir summary:hover em{color:var(--text)}
+  .dir summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+  .dir-body{padding:0 0 24px 33px;color:var(--muted);font-size:15px}
+  .dir-body > p{color:var(--text)}
+  .dir-body h4{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:400;margin:18px 0 8px}
+  .dirs .dir-body ul{list-style:none;padding:0;max-width:none}
+  .dirs .dir-body li{display:block;position:relative;padding:0 0 0 16px;margin:4px 0;border:0;font-family:var(--sans);font-size:15px;font-weight:400;counter-increment:none}
+  .dirs .dir-body li::before{content:"·";position:absolute;left:2px;font-size:15px;color:var(--accent)}
+  @media(max-width:640px){.dir summary span{font-size:20px}.dir-body{padding-left:0}}
+  .form-card{margin-top:24px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:48px}
+  @media(max-width:640px){.form-card{padding:24px 18px;border-radius:14px}}
+  fieldset{border:0;padding:0;margin:0 0 36px}
+  legend{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+  .full{grid-column:1/-1}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:14px;margin-bottom:8px;color:var(--text)}
+  label .req{color:var(--accent)}
+  label .hint{color:var(--muted);font-size:13px}
+  input,select,textarea{width:100%;font:inherit;color:var(--text);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:13px 14px;transition:border-color .15s}
+  input::placeholder,textarea::placeholder{color:#6f695f}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+  select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px}
+  select option{background:var(--surface-2)}
+  textarea{min-height:110px;resize:vertical}
+  .money{display:grid;grid-template-columns:1fr 96px;gap:8px}
+  .touched:invalid{border-color:var(--error)}
+
+  .consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--muted);margin:8px 0 28px}
+  .consent input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--accent)}
+  .hp{position:absolute;left:-9999px;opacity:0}
+  button{font:inherit;font-weight:600;border:0;cursor:pointer;background:var(--accent);color:var(--accent-ink);padding:16px 32px;border-radius:999px;transition:opacity .2s,transform .2s}
+  button:hover{transform:translateY(-2px)}
+  button:disabled{opacity:.6;cursor:wait;transform:none}
+  .err{margin-top:16px;color:var(--error);font-size:14px}
+  .success{text-align:center;padding:40px 0}
+  .success h3{font-family:var(--serif);font-weight:300;font-size:40px;margin-bottom:12px}
+  .success p{color:var(--muted);max-width:46ch;margin:0 auto}
+
+  footer{padding:40px 0 56px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="https://picshotstudio.com" aria-label="PicShot Studio"><img src="data:image/png;base64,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" alt="PicShot Studio" width="56" height="60"></a>
+  </header>
+
+  <div class="hero">
+    <p class="eyebrow">PicShot Studio · Candidate application</p>
+    <h1>Nice to meet you<span id="hi-name"></span>. <em>Tell us a bit more.</em></h1>
+    <p class="lead">Thanks for your interest! Below is a short intro to the studio and our working conditions, followed by the application form. It takes about 5 minutes.</p>
+  </div>
+
+  <section class="about">
+    <h2>About us</h2>
+    <p class="sub">PicShot Studio is a boutique 2D art and animation studio for iGaming. We have been working for over 7 years, delivered 250+ projects, and have a team of about 20 people.</p>
+    <p class="sub" style="margin-top:12px">Quality matters most to us, so we deliberately stay a boutique studio: a small team that gives every project its very best.</p>
+    <div class="perks">
+      <div class="perk"><b>Full-time</b><span>long-term cooperation</span></div>
+      <div class="perk"><b>Remote</b><span>Fully remote, work from anywhere</span></div>
+      <div class="perk"><b>20</b><span>days of paid vacation per year</span></div>
+      <div class="perk"><b>7</b><span>sick days per year</span></div>
+      <div class="perk"><b>Gifts</b><span>from the studio to the team</span></div>
+      <div class="perk"><b>Online team events</b><span>for the whole team</span></div>
+    </div>
+    <div class="dirs">
+      <h3>Roles at the studio</h3>
+      <p class="dirs-hint">Click a role to read more.</p>
+      <div class="dir-list">
+        <details class="dir">
+          <summary><i>01</i><span>2D Artist</span><em></em></summary>
+          <div class="dir-body">
+            <p>Creates characters, symbols, backgrounds and interface art for iGaming — from sketch to final render.</p>
+            <h4>What you will do</h4>
+            <ul><li>symbols, characters, backgrounds, UI art and pop-ups following the art direction</li><li>preparing art for animation — slicing into layers</li><li>revisions based on feedback from the lead and the client</li></ul>
+            <h4>What we are looking for</h4>
+            <ul><li>confident Photoshop skills and strong fundamentals: anatomy, light, color, composition</li><li>a portfolio with game art</li><li>Junior — iGaming experience is not required, we have onboarding; Middle — 2+ years of iGaming experience</li></ul>
+          </div>
+        </details>
+        <details class="dir">
+          <summary><i>02</i><span>Lead Artist</span><em></em></summary>
+          <div class="dir-body">
+            <p>Leads an art direction: distributes tasks, keeps style and quality consistent, and mentors the team.</p>
+            <h4>What you will do</h4>
+            <ul><li>distributing tasks among artists</li><li>reviews, feedback, style and quality control</li><li>teaching the team to slice art for animation</li><li>communication with the client, PM and art director</li></ul>
+            <h4>What we are looking for</h4>
+            <ul><li>2+ years in iGaming and 1+ year as a lead</li><li>ability to work with a team and give it feedback</li><li>ability to slice art for animation and teach others to do it</li><li>3D experience (blockouts, basic meshes)</li><li>English B1 or higher</li></ul>
+          </div>
+        </details>
+        <details class="dir">
+          <summary><i>03</i><span>Spine Animator</span><em></em></summary>
+          <div class="dir-body">
+            <p>Animates every element of iGaming projects — from symbols and characters to pop-ups.</p>
+            <h4>What you will do</h4>
+            <ul><li>animating symbols, characters and pop-ups in Spine</li><li>preparing and optimizing files</li><li>exporting for game engines</li></ul>
+            <h4>What we are looking for</h4>
+            <ul><li>1+ year of iGaming experience — required</li><li>Spine animation experience and a portfolio with game animation</li><li>a sense of timing and knowledge of animation principles</li><li>optimization skills (bones, draw calls)</li><li>knowledge of After Effects</li></ul>
+          </div>
+        </details>
+        <details class="dir">
+          <summary><i>04</i><span>Project Manager</span><em></em></summary>
+          <div class="dir-body">
+            <p>Runs client art projects from kickoff to release and keeps the team on track.</p>
+            <h4>What you will do</h4>
+            <ul><li>planning and estimates together with the leads</li><li>managing tasks and worklogs in Jira</li><li>communicating with clients in English</li><li>deadline control and weekly reports</li></ul>
+            <h4>What we are looking for</h4>
+            <ul><li>experience in administration or organizing processes — not necessarily as a PM</li><li>English B2 or higher — required</li><li>structured and proactive</li><li>iGaming experience and Jira knowledge are not required — we will teach you</li></ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="apply">
+    <h2>Application</h2>
+    <p class="sub">Fields marked with an asterisk are required.</p>
+
+    <div class="form-card">
+      <form id="form" novalidate>
+        <fieldset>
+          <legend>About you</legend>
+          <div class="grid">
+            <div><label for="name">Full name <span class="req">*</span></label><input id="name" name="name" required autocomplete="name"></div>
+            <div><label for="email">Email <span class="req">*</span></label><input id="email" name="email" type="email" required autocomplete="email"></div>
+            <div><label for="telegram">Telegram</label><input id="telegram" name="telegram" placeholder="@username"></div>
+            <div><label for="country">Country <span class="req">*</span></label><input id="country" name="country" required autocomplete="country-name"></div>
+            <div><label for="city">City</label><input id="city" name="city" autocomplete="address-level2"></div>
+            <div><label for="english">English level</label>
+              <select id="english" name="english"><option value="">—</option><option>A1–A2</option><option>B1</option><option>B2</option><option>C1–C2</option></select></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Experience</legend>
+          <div class="grid">
+            <div><label for="role">Role <span class="req">*</span></label>
+              <select id="role" name="role" required><option value="">Choose</option><option value="2D-художник">2D Artist</option><option value="Лід-художник">Lead Artist</option><option value="Spine-аніматор">Spine Animator</option><option value="Проєктний менеджер">Project Manager</option></select></div>
+            <div><label for="level">Level</label>
+              <select id="level" name="level"><option value="">—</option><option>Junior</option><option>Middle</option><option>Senior</option><option>Lead</option></select></div>
+            <div><label for="experience">Years of experience in gamedev / iGaming</label><input id="experience" name="experience" inputmode="decimal" placeholder="e.g. 3"></div>
+            <div><label for="test">Open to a test task?</label>
+              <select id="test" name="test"><option value="">—</option><option value="Так">Yes</option><option value="Обговоримо">Let's discuss</option><option value="Ні">No</option></select></div>
+            <div class="full"><label for="portfolio">Portfolio <span class="req">*</span> <span class="hint">ArtStation, Behance, Google Drive; for PMs — LinkedIn or CV</span></label><input id="portfolio" name="portfolio" required placeholder="https://"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Terms</legend>
+          <div class="grid">
+            <div><label for="salary">Expected monthly salary <span class="req">*</span></label>
+              <div class="money"><input id="salary" name="salary" required inputmode="numeric" placeholder="e.g. 2000"><select name="currency" aria-label="Currency"><option>USD</option><option>UAH</option></select></div></div>
+            <div><label for="start">When can you start</label><input id="start" name="start" placeholder="e.g. right away, in 2 weeks"></div>
+            <div class="full"><label for="about">A few words about yourself <span class="hint">what you enjoy doing, what you want to learn</span></label><textarea id="about" name="about"></textarea></div>
+          </div>
+        </fieldset>
+
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <label class="consent"><input type="checkbox" id="consent" name="consent" required>
+          <span>I agree that PicShot Studio processes my data for recruitment purposes. The data is kept for up to 2 years; you can ask us to delete it at any time by writing to <a data-contact></a>.</span></label>
+
+        <button type="submit" id="submit">Submit application</button>
+        <p class="err" id="err" hidden>Something went wrong. Please try again or write to us at <a data-contact></a>.</p>
+      </form>
+
+      <div class="success" id="success" hidden>
+        <h3>Thank you!</h3>
+        <p>We have received your application. We keep every application in our talent pool and will get in touch if a suitable position opens up.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© PicShot Studio</span>
+    <span>Questions: <a data-contact></a></span>
+  </footer>
+</div>
+
+<script>
+  // ⚙️ Налаштування: URL веб-застосунку Apps Script і пошта для кандидатів
+  const CONFIG = {
+    SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxt0w-Vj3ATH1Yye5D96sUIQnKst0445C5NRAUpr8tpw-VCL6_WZbc1vXbgudpA_EjkjQ/exec',
+    CONTACT_EMAIL: 'hr.picshotstudio@gmail.com',
+  };
+
+  document.querySelectorAll('[data-contact]').forEach(a => {
+    a.textContent = CONFIG.CONTACT_EMAIL;
+    a.href = 'mailto:' + CONFIG.CONTACT_EMAIL;
+  });
+
+  const form = document.getElementById('form');
+
+  // підставляємо ім'я та email з персонального посилання (?name=…&email=…)
+  const q = new URLSearchParams(location.search);
+  ['name', 'email'].forEach(k => { const v = q.get(k); if (v) form.elements[k].value = v; });
+  const first = (q.get('name') || '').trim().split(/\s+/)[0];
+  if (first) document.getElementById('hi-name').textContent = ', ' + first;
+  const btn = document.getElementById('submit');
+  const err = document.getElementById('err');
+
+  form.querySelectorAll('input,select,textarea').forEach(el =>
+    el.addEventListener('blur', () => el.classList.add('touched')));
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    err.hidden = true;
+    if (!form.checkValidity()) {
+      form.querySelectorAll('input,select,textarea').forEach(el => el.classList.add('touched'));
+      form.reportValidity();
+      return;
+    }
+    const data = Object.fromEntries(new FormData(form).entries());
+    data.consent = form.consent.checked;
+    data.src = new URLSearchParams(location.search).get('src') || 'en';
+
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    try {
+      // text/plain без заголовків — так Apps Script приймає запит без CORS-preflight
+      const r = await fetch(CONFIG.SCRIPT_URL, { method: 'POST', body: JSON.stringify(data) });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error || 'error');
+      form.hidden = true;
+      document.getElementById('success').hidden = false;
+      document.getElementById('apply').scrollIntoView({ behavior: 'smooth' });
+    } catch (e2) {
+      console.error(e2);
+      err.hidden = false;
+      btn.disabled = false;
+      btn.textContent = 'Submit application';
+    }
+  });
+</script>
+</body>
+</html>
